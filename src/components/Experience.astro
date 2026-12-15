@@ -1,29 +1,26 @@
 ---
-import Icon from "./Icon.astro";
 import { experience } from "../data/site";
 ---
 
-<section class="section" id="experience" aria-labelledby="experience-title">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
+<section class="section experience" id="experience" aria-labelledby="experience-title">
+  <div class="wrap exp-layout">
+    <div class="exp-aside" data-reveal>
       <h2 class="h2" id="experience-title">Experience</h2>
+      <p class="lede">Newest first. The studio comes first because that is where I spend most of my day.</p>
     </div>
 
-    <div class="exp-list" data-reveal>
+    <ol class="stack">
       {
-        experience.map((job, index) => (
-          <details class="exp" name="experience" open={index === 0}>
-            <summary>
-              <span class="mono">{job.period}</span>
-              <span class="exp-title">
+        experience.map((job, i) => (
+          <li class="stack-item" style={`--i:${i}`}>
+            <article class="stack-card">
+              <header>
+                <span class="mono">{job.period}</span>
                 <h3>{job.company}</h3>
-                <span>{job.role}</span>
-              </span>
-              <span class="caret">
-                <Icon name="caret" size={18} />
-              </span>
-            </summary>
-            <div class="exp-body">
+                <p class="stack-role">
+                  {job.role}, {job.where}
+                </p>
+              </header>
               <ul class="exp-points">
                 {job.points.map((point) => (
                   <li>{point}</li>
@@ -36,10 +33,10 @@ import { experience } from "../data/site";
                   ))}
                 </ul>
               )}
-            </div>
-          </details>
+            </article>
+          </li>
         ))
       }
-    </div>
+    </ol>
   </div>
 </section>

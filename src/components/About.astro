@@ -1,5 +1,5 @@
 ---
-import { person, facts } from "../data/site";
+import { person, stats } from "../data/site";
 
 // First sentence is the big statement, the rest is body copy.
 const [first, ...others] = person.bio.split(/(?<=\.)\s+/);
@@ -7,7 +7,7 @@ const words = first.split(" ");
 const body = others.join(" ");
 ---
 
-<section class="section" id="about" aria-label="About">
+<section class="section about" id="about" aria-label="About">
   <div class="wrap">
     <p class="statement">
       {
@@ -18,16 +18,18 @@ const body = others.join(" ");
         ))
       }
     </p>
-    <p class="about-body" data-reveal>{body}</p>
-    <dl class="facts" data-reveal>
-      {
-        facts.map((fact) => (
-          <div>
-            <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
+    <div class="about-grid">
+      <p class="about-body" data-reveal>{body}</p>
+      <dl class="stats" data-reveal>
+        {
+          stats.map((stat) => (
+            <div class="stat">
+              <dt>{stat.label}</dt>
+              <dd data-count={stat.value}>{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
   </div>
 </section>

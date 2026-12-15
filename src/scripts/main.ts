@@ -92,3 +92,45 @@ document.querySelectorAll<HTMLDialogElement>("dialog.sheet").forEach((dialog) =>
     if (event.target === dialog) dialog.close();
   });
 });
+
+/* Stats count up once when they scroll into view ---------------------------- */
+const counters = document.querySelectorAll<HTMLElement>("[data-count]");
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const countIo = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target as HTMLElement;
+        countIo.unobserve(el);
+        const end = Number(el.dataset.count);
+        const start = performance.now();
+        const run = (now: number) => {
+          const t = Math.min(1, (now - start) / 1100);
+          el.textContent = String(Math.round(end * (1 - Math.pow(1 - t, 3))));
+          if (t < 1) requestAnimationFrame(run);
+        };
+        el.textContent = "0";
+        requestAnimationFrame(run);
+      }
+    },
+    { threshold: 0.6 },
+  );
+  counters.forEach((el) => countIo.observe(el));
+}
+
+/* Keyboard focus inside the pinned work track ------------------------------ */
+// The track is moved by scroll, so a focused panel that is off-screen needs the
+// page scrolled to where that panel sits.
+const work = document.querySelector<HTMLElement>("[data-work]");
+if (work && CSS.supports("animation-timeline: view()")) {
+  work.addEventListener("focusin", (event) => {
+    if (!matchMedia("(min-width: 761px)").matches || reduceMotion) return;
+    const panel = (event.target as HTMLElement).closest<HTMLElement>("[data-panel]");
+    if (!panel) return;
+    const panels = [...work.querySelectorAll("[data-panel]")];
+    const index = panels.indexOf(panel);
+    const shift = work.offsetHeight - window.innerHeight;
+    const top = work.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + (shift * index) / Math.max(1, panels.length - 1) });
+  });
+}

@@ -22,8 +22,7 @@ export const person = {
   phone: "+962 78 974 5350",
   linkedin: "https://www.linkedin.com/in/abushqear-dev/",
   github: "https://github.com/abushqear-dev",
-  resume: "/resume.pdf",
-  resumeFileName: "Mohammed-Abu-Shqear-CV.pdf",
+  resume: "https://resume.ai.shqear.online/m.abushqear.dev/mohammed-abu-shqear",
   site: "https://abushqear.dev",
   portrait: portrait as ImageMetadata,
   headline: "Full-stack engineer and game studio co-founder.",
@@ -50,6 +49,14 @@ export type Project = {
   stack?: string[];
   link?: { href: string; label: string };
   shots?: Shot[];
+  /** Short label shown on the work panel, such as "Web app". */
+  kind?: string;
+  /** Shown instead of `kind` when set, for work that is live right now. */
+  status?: string;
+  /** Pattern used for the panel art when there are no screenshots. */
+  art?: "wg" | "hex" | "jam";
+  /** Large outlined letters on the art panel. */
+  mark?: string;
 };
 
 export const nowBuilding: Project = {
@@ -57,6 +64,11 @@ export const nowBuilding: Project = {
   title: "Wastons Gone",
   period: "September 2026 to present",
   role: "Project Manager",
+  kind: "PC game",
+  status: "In production",
+  art: "wg",
+  mark: "WG",
+  stack: ["Project management", "Production planning", "Steam"],
   summary:
     "BURAQ Games Studio's first full production: a PC game in development, targeting release on Steam.",
   points: [
@@ -76,6 +88,7 @@ export const nowFacts = [
 export const featured: Project[] = [
   {
     id: "anjez",
+    kind: "Web app",
     title: "Anjez",
     period: "December 2025 to January 2026",
     role: "User Experience Engineer",
@@ -97,6 +110,7 @@ export const featured: Project[] = [
   },
   {
     id: "codequest",
+    kind: "Unity prototype",
     title: "CodeQuest",
     period: "February to June 2024",
     role: "User Experience Engineer",
@@ -119,6 +133,7 @@ export const featured: Project[] = [
   },
   {
     id: "al-hakika",
+    kind: "News website",
     title: "Al-Hakika",
     period: "May to July 2025",
     role: "User Experience Engineer",
@@ -137,24 +152,146 @@ export const featured: Project[] = [
   },
 ];
 
-export const studioWork = [
+export const hexyber: Project = {
+  id: "hexyber",
+  kind: "3D multiplayer game",
+  art: "hex",
+  mark: "HX",
+  title: "HEXYBER",
+  period: "January to April 2026",
+  role: "Game Developer",
+  summary:
+    "A 3D multiplayer arena in Godot with Blender assets: collect gate keys, then hold the gate through a survival phase.",
+  points: [
+    "Built the online system that lets players host or join a room by IP and port.",
+    "Implemented the core mechanics: gate keys, the gate console and the survival phase.",
+    "Set up the 3D asset pipeline from Blender into Godot.",
+    "Directed a retro-cyber look that stays easy on the eye: dark navy base, teal geometry, amber for objectives, a soft CRT overlay and controlled bloom.",
+  ],
+  stack: ["Godot", "GDScript", "Blender"],
+};
+
+export const brackeys: Project = {
+  id: "brackeys-jam",
+  kind: "Game jam",
+  art: "jam",
+  mark: "BJ",
+  title: "Brackeys Jam 2026",
+  period: "August 2026",
+  role: "Team Lead",
+  summary:
+    "BURAQ entered with two teams. I led one of them and set up the daily-progress habit that became the studio's production framework.",
+  points: [
+    "Led the team from the theme reveal to a playable build.",
+    "Developed an early daily-progress framework that later matured into the studio's full production framework.",
+    "Sketched the concept UI up front so art and engineering could work in parallel.",
+  ],
+  stack: ["Unity"],
+  link: {
+    href: "https://excalidraw.com/#json=kYicVSBtBGUpfxCPlb62T,Zr2DzTN0VES3DH-HUDzBUw",
+    label: "Concept UI",
+  },
+};
+
+/** Order of the pinned work track: what I am building now, then the rest. */
+export const track: Project[] = [nowBuilding, hexyber, ...featured, brackeys];
+
+export const stats = [
+  { value: 4, label: "years building software" },
+  { value: 15, label: "public repositories" },
+  { value: 3, label: "open source Claude Code plugins" },
+  { value: 2, label: "game engines in production" },
+];
+
+export type System = {
+  id: string;
+  title: string;
+  text: string;
+  tags?: string[];
+  links?: { href: string; label: string }[];
+  size: "xl" | "lg" | "md" | "wide";
+  private?: boolean;
+};
+
+export const systems: System[] = [
   {
-    title: "HEXYBER",
-    period: "January to April 2026",
-    role: "Game Developer",
-    text: "A 3D multiplayer game built in Godot with Blender assets. I built the online system that lets players host or join rooms by IP and port, the core mechanics, and the 3D asset pipeline.",
+    id: "infra",
+    size: "xl",
+    title: "Studio infrastructure",
+    text: "The self-hosted toolchain a remote studio runs on: code, planning, single sign-on, mail and notes, with one login across all of it.",
+    tags: ["Gitea", "Plane", "Authentik SSO", "mailcow", "AFFiNE", "Terraform", "Docker Compose"],
+    private: true,
   },
   {
-    title: "Brackeys Jam 2026",
-    period: "August 2026",
-    role: "Team Lead",
-    text: "Led BURAQ Games Studio's jam entry and developed an early daily-progress framework that later matured into the studio's full production framework.",
-    link: {
-      href: "https://excalidraw.com/#json=kYicVSBtBGUpfxCPlb62T,Zr2DzTN0VES3DH-HUDzBUw",
-      label: "Concept UI",
-    },
+    id: "org",
+    size: "md",
+    title: "Organization management tool",
+    text: "A local web app that records who works where and in which role, keeps the studio handbook with versions, and can show the organization as it was on any past date.",
+    tags: ["TypeScript", "Node.js", "SQLite", "Vite"],
+    private: true,
+  },
+  {
+    id: "docs",
+    size: "md",
+    title: "Studio handbook",
+    text: "Engineering, art, design, onboarding and production guides for the whole team, written once and published as a site.",
+    tags: ["MkDocs", "GitHub Pages"],
+    links: [{ href: "https://github.com/buraq-games/docs", label: "Repository" }],
+  },
+  {
+    id: "plugins",
+    size: "lg",
+    title: "Claude Code plugins",
+    text: "Three plugins that take a product from a hunch to a tested prototype: Qanas hunts for unmet needs and writes a vision, ProductFlow turns a brief into approved documents, and Itqan builds from them test-first.",
+    tags: ["JavaScript", "Claude Code"],
+    links: [
+      { href: "https://github.com/abushqear-dev/qanas", label: "Qanas" },
+      { href: "https://github.com/abushqear-dev/productflow", label: "ProductFlow" },
+      { href: "https://github.com/abushqear-dev/itqan", label: "Itqan" },
+    ],
+  },
+  {
+    id: "site",
+    size: "wide",
+    title: "Studio website",
+    text: "I designed the UI and UX of BURAQ Games Studio's website, and its source is public.",
+    tags: ["Astro", "Figma"],
+    links: [{ href: "https://github.com/buraq-games/landingpage", label: "Repository" }],
   },
 ];
+
+type ShelfItem = { title: string; meta: string; href?: string };
+
+export const shelf: { jams: ShelfItem[]; builds: ShelfItem[] } = {
+  jams: [
+    {
+      title: "B1T Jam 5",
+      meta: "August 2026, studio entry",
+      href: "https://itch.io/jam/b1t-jam-5",
+    },
+    {
+      title: "Brackeys Jam 2026",
+      meta: "August 2026, team lead",
+    },
+  ],
+  builds: [
+    {
+      title: "Color Panic Switch",
+      meta: "GDScript, March 2026",
+      href: "https://github.com/abushqear-dev/color-panic-switch",
+    },
+    {
+      title: "Word Rogue",
+      meta: "Python, September 2026",
+      href: "https://github.com/abushqear-dev/word-rogue",
+    },
+    {
+      title: "Cinematch Core",
+      meta: "JavaScript, December 2025",
+      href: "https://github.com/abushqear-dev/cinematch-core",
+    },
+  ],
+};
 
 export const experience = [
   {

@@ -1,35 +1,55 @@
 ---
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
-import { person } from "../data/site";
+import { person, nowBuilding, facts } from "../data/site";
+
+const [first, last] = person.name.split(" ");
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="hero-name rise" style="--d:60ms">{person.name}</p>
-      <h1 id="hero-title" class="rise" style="--d:140ms">{person.headline}</h1>
-      <p class="hero-intro rise" style="--d:240ms">{person.intro}</p>
-      <div class="hero-actions rise" style="--d:340ms">
-        <a class="btn btn-primary" href="#work">View work</a>
-        <a class="btn btn-ghost" href={person.resume} download={person.resumeFileName}>
-          <Icon name="download" size={18} />
-          Download CV
+  <div class="wrap hero-stage">
+    <p class="status rise" style="--d:40ms">
+      <span class="status-dot" aria-hidden="true"></span>
+      Now building {nowBuilding.title} at BURAQ Games Studio
+    </p>
+
+    <h1 id="hero-title" class="hero-name" aria-label={person.name}>
+      <span class="line line-a rise" style="--d:120ms" aria-hidden="true">{first}</span>
+      <span class="line line-b rise" style="--d:220ms" aria-hidden="true">{last.replace("-", "‑")}</span>
+    </h1>
+
+    <div class="portrait rise" style="--d:300ms" data-tilt>
+      <Image
+        src={person.portrait}
+        alt={`Portrait of ${person.name}`}
+        width={560}
+        height={700}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+
+    <div class="hero-copy rise" style="--d:380ms">
+      <p class="hero-headline">{person.headline}</p>
+      <p class="hero-intro">{person.intro}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">See the work</a>
+        <a class="btn btn-ghost" href={person.resume} target="_blank" rel="noreferrer">
+          View resume
+          <Icon name="arrow-up-right" size={18} />
         </a>
       </div>
     </div>
 
-    <div class="portrait rise" style="--d:260ms" data-tilt>
-      <div class="portrait-inner">
-        <Image
-          src={person.portrait}
-          alt={`Portrait of ${person.name}`}
-          width={460}
-          height={460}
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-    </div>
+    <dl class="hero-facts rise" style="--d:460ms">
+      {
+        facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
 </section>

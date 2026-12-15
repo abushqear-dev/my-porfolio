@@ -1,0 +1,19 @@
+---
+// One slow band of words. It does not loop on its own: scroll moves it.
+const words = ["React", "Node.js", "PostgreSQL", "Godot", "Unity", "TypeScript", "Blender", "Figma"];
+const strip = [...words, ...words];
+---
+
+<div class="band" aria-hidden="true">
+  <div class="band-track">
+    {
+      [0, 1].map(() => (
+        <div class="band-run">
+          {strip.map((word, i) => (
+            <span class:list={["band-word", i % 2 === 1 && "is-solid"]}>{word}</span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
