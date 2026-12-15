@@ -1,40 +1,46 @@
-# Mohammed Abu-Shqear - Portfolio
+# Mohammed Abu-Shqear, Portfolio
 
-[**🌐 Visit Live Website**](https://your-custom-domain.com)
+Personal portfolio for Mohammed Abu-Shqear: full-stack engineer and co-founder of BURAQ Games Studio.
 
-Welcome to my personal portfolio source code! This project is a showcase of my skills as a Full-Stack Developer, built with a focus on clean architecture, performance, and best practices.
+## Stack
 
-## 🚀 Built With
+- [Astro](https://astro.build/) (static output, no client framework, one small script)
+- Hand-written CSS with design tokens, light and dark themes
+- Geist and Geist Mono (self-hosted via Fontsource)
+- Phosphor icons, inlined as SVG
+- Images optimized at build time with `astro:assets`
 
-- **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
-- **Language:** [TypeScript](https://www.typescriptlang.org/) for type safety.
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/) for utility-first responsive design.
-- **Font:** [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) & Sans.
-
-## 🛠️ Engineering Highlights
-
-1.  **Separation of Concerns:**
-
-    - Content is decoupled from UI components.
-    - All personal data lives in `app/data.tsx`, making updates instant without touching JSX.
-
-2.  **Responsive Design:**
-    - Fluid layout that transforms from a single column (Mobile) to a split-screen dashboard (Desktop).
-
-## 📂 Project Structure
+## Develop
 
 ```bash
-├── app/
-│   ├── data.tsx        # Single source of truth for Bio, Projects, and Experience
-│   ├── layout.tsx
-│   ├── page.tsx
-│   └── globals.css
-├── public/
-└── README.md
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # type-check + static build into dist/
+npm run preview
 ```
+
+## Edit the content
+
+All copy lives in one file: [`src/data/site.ts`](src/data/site.ts) (bio, projects, experience, skills, links).
+Screenshots live in `src/assets/screenshots/`. The CV is `public/resume.pdf`.
+
+## Structure
+
+```
+src/
+  data/site.ts        content, single source of truth
+  layouts/Base.astro  head, SEO, theme bootstrap
+  components/         Nav, Hero, About, Work, Experience, Skills, Contact
+  styles/global.css   tokens, components, motion
+  scripts/main.ts     theme toggle, reveals, dialogs
+```
+
+## Deploy
+
+Pushing to `main` builds and publishes to GitHub Pages through `.github/workflows/deploy.yml`.
 
 ## Contact
 
-- **LinkedIn:** [Mohammed Abu-Shqear](https://www.linkedin.com/in/abushqear-dev/)
-- **GitHub:** [@abushqear-dev](https://github.com/abushqear-dev)
-- **Email:** m.abushqear.dev@gmail.com
+- LinkedIn: [Mohammed Abu-Shqear](https://www.linkedin.com/in/abushqear-dev/)
+- GitHub: [@abushqear-dev](https://github.com/abushqear-dev)
+- Email: m.abushqear.dev@gmail.com

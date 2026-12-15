@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { person } from "../data/site";
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hero-name rise" style="--d:60ms">{person.name}</p>
+      <h1 id="hero-title" class="rise" style="--d:140ms">{person.headline}</h1>
+      <p class="hero-intro rise" style="--d:240ms">{person.intro}</p>
+      <div class="hero-actions rise" style="--d:340ms">
+        <a class="btn btn-primary" href="#work">View work</a>
+        <a class="btn btn-ghost" href={person.resume} download={person.resumeFileName}>
+          <Icon name="download" size={18} />
+          Download CV
+        </a>
+      </div>
+    </div>
+
+    <div class="portrait rise" style="--d:260ms" data-tilt>
+      <div class="portrait-inner">
+        <Image
+          src={person.portrait}
+          alt={`Portrait of ${person.name}`}
+          width={460}
+          height={460}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+</section>

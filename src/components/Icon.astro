@@ -1,0 +1,42 @@
+---
+// Phosphor icons (regular weight), inlined as SVG so they inherit currentColor.
+import github from "@phosphor-icons/core/assets/regular/github-logo.svg?raw";
+import linkedin from "@phosphor-icons/core/assets/regular/linkedin-logo.svg?raw";
+import mail from "@phosphor-icons/core/assets/regular/envelope-simple.svg?raw";
+import arrowUpRight from "@phosphor-icons/core/assets/regular/arrow-up-right.svg?raw";
+import arrowUp from "@phosphor-icons/core/assets/regular/arrow-up.svg?raw";
+import sun from "@phosphor-icons/core/assets/regular/sun.svg?raw";
+import moon from "@phosphor-icons/core/assets/regular/moon.svg?raw";
+import download from "@phosphor-icons/core/assets/regular/download-simple.svg?raw";
+import close from "@phosphor-icons/core/assets/regular/x.svg?raw";
+import caret from "@phosphor-icons/core/assets/regular/caret-down.svg?raw";
+import phone from "@phosphor-icons/core/assets/regular/phone.svg?raw";
+
+const icons = {
+  github,
+  linkedin,
+  mail,
+  "arrow-up-right": arrowUpRight,
+  "arrow-up": arrowUp,
+  sun,
+  moon,
+  download,
+  close,
+  caret,
+  phone,
+} as const;
+
+interface Props {
+  name: keyof typeof icons;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+const svg = icons[name].replace(
+  "<svg",
+  `<svg width="${size}" height="${size}" aria-hidden="true" focusable="false"`,
+);
+---
+
+<span class:list={["icon", className]} set:html={svg} />
