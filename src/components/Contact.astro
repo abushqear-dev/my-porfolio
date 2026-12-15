@@ -1,0 +1,43 @@
+---
+import Icon from "./Icon.astro";
+import { person } from "../data/site";
+
+const year = new Date().getFullYear();
+const tel = person.phone.replace(/\s+/g, "");
+---
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div data-reveal>
+      <h2 class="h2">Have something to build?</h2>
+      <a class="contact-mail" href={`mailto:${person.email}`}>{person.email}</a>
+    </div>
+
+    <div class="contact-links" data-reveal>
+      <a class="btn btn-ghost" href={person.linkedin} target="_blank" rel="noreferrer">
+        <Icon name="linkedin" size={18} />
+        LinkedIn
+      </a>
+      <a class="btn btn-ghost" href={person.github} target="_blank" rel="noreferrer">
+        <Icon name="github" size={18} />
+        GitHub
+      </a>
+      <a class="btn btn-ghost" href={`tel:${tel}`}>
+        <Icon name="phone" size={18} />
+        {person.phone}
+      </a>
+      <a class="btn btn-ghost" href={person.resume} download={person.resumeFileName}>
+        <Icon name="download" size={18} />
+        Download CV
+      </a>
+    </div>
+
+    <div class="foot">
+      <span>&copy; {year} {person.name}. Built with Astro.</span>
+      <a href="#top">
+        Back to top
+        <Icon name="arrow-up" size={16} />
+      </a>
+    </div>
+  </div>
+</footer>

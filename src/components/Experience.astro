@@ -1,0 +1,45 @@
+---
+import Icon from "./Icon.astro";
+import { experience } from "../data/site";
+---
+
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 class="h2" id="experience-title">Experience</h2>
+    </div>
+
+    <div class="exp-list" data-reveal>
+      {
+        experience.map((job, index) => (
+          <details class="exp" name="experience" open={index === 0}>
+            <summary>
+              <span class="mono">{job.period}</span>
+              <span class="exp-title">
+                <h3>{job.company}</h3>
+                <span>{job.role}</span>
+              </span>
+              <span class="caret">
+                <Icon name="caret" size={18} />
+              </span>
+            </summary>
+            <div class="exp-body">
+              <ul class="exp-points">
+                {job.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+              {job.tools.length > 0 && (
+                <ul class="chips" aria-label="Tools used">
+                  {job.tools.map((tool) => (
+                    <li>{tool}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
