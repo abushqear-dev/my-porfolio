@@ -1,11 +1,12 @@
 ---
-// One slow band of words. It does not loop on its own: scroll moves it.
+// One band of words. Scroll nudges it sideways; drag or swipe it to spin it yourself.
 const words = ["React", "Node.js", "PostgreSQL", "Godot", "Unity", "TypeScript", "Blender", "Figma"];
 const strip = [...words, ...words];
 ---
 
-<div class="band" aria-hidden="true">
+<div class="band" aria-hidden="true" data-band>
   <div class="band-track">
+    <div class="band-drag">
     {
       [0, 1].map(() => (
         <div class="band-run">
@@ -15,5 +16,6 @@ const strip = [...words, ...words];
         </div>
       ))
     }
+    </div>
   </div>
 </div>

@@ -22,13 +22,14 @@ const coversOf = (p: Project): Shot[] =>
       </div>
     </div>
 
-    <div class="work-view" tabindex="-1">
+    <div class="wrap work-view">
       <ul class="work-track">
         {
-          track.map((p) => {
+          track.map((p, i) => {
             const covers = coversOf(p);
             return (
-              <li class="panel" data-panel>
+              <li class="panel" data-panel style={`--i:${i}`}>
+                <div class="panel-in">
                 <div class:list={["panel-art", p.art && `art-${p.art}`]}>
                   {covers.length > 0 ? (
                     covers.map((shot) => (
@@ -63,6 +64,7 @@ const coversOf = (p: Project): Shot[] =>
                     Read the story
                     <Icon name="arrow-up-right" size={16} />
                   </button>
+                </div>
                 </div>
               </li>
             );

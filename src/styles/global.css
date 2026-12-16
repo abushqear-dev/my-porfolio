@@ -62,7 +62,6 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 16px);
 }
 body {
@@ -247,6 +246,10 @@ html:has(dialog[open]) {
   font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--muted);
+}
+
+html:not(.lenis) {
+  scroll-behavior: smooth;
 }
 
 /* ---------- Nav ---------- */
