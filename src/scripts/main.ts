@@ -127,13 +127,51 @@ if (!reduceMotion && "IntersectionObserver" in window) {
 const lenis = new Lenis({ autoRaf: true, lerp: 0.09, wheelMultiplier: 0.9 });
 
 let snap: Snap | undefined;
+const work = document.querySelector<HTMLElement>("[data-work]");
+// The work stage is only pinned when the browser can link animation to scroll.
+const stagePinned = () =>
+  !!work && !reduceMotion && CSS.supports("animation-timeline: view()") && matchMedia("(min-width: 761px)").matches;
+
 if (finePointer && !reduceMotion) {
-  snap = new Snap(lenis, { type: "proximity", distanceThreshold: "22%", debounce: 450 });
-  snap.addElements([...document.querySelectorAll<HTMLElement>(".panel")], { align: ["center"] });
+  snap = new Snap(lenis, { type: "proximity", distanceThreshold: "40%", debounce: 450 });
   snap.addElements([...document.querySelectorAll<HTMLElement>(".hero, #about, #studio, #skills, #contact")], {
     align: ["start"],
   });
+
+  // Each project owns one screen of scroll while the stage is pinned; otherwise the
+  // panels are ordinary cards and snap to their centres.
+  let panelSnaps: Array<() => void> = [];
+  const placeWorkSnaps = () => {
+    panelSnaps.forEach((remove) => remove());
+    panelSnaps = [];
+    if (!work || !snap) return;
+    if (stagePinned()) {
+      const top = work.getBoundingClientRect().top + window.scrollY;
+      const count = work.querySelectorAll("[data-panel]").length;
+      for (let i = 0; i < count; i++) panelSnaps.push(snap.add(Math.round(top + i * window.innerHeight)));
+    } else {
+      panelSnaps.push(
+        snap.addElements([...work.querySelectorAll<HTMLElement>("[data-panel]")], { align: ["center"] }),
+      );
+    }
+  };
+  placeWorkSnaps();
+  window.addEventListener("load", placeWorkSnaps);
+  let resizeTimer: number | undefined;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(placeWorkSnaps, 200);
+  });
 }
+
+// Keyboard focus can land on a project that is still hidden; bring its screen into view.
+work?.addEventListener("focusin", (event) => {
+  if (!stagePinned()) return;
+  const panel = (event.target as HTMLElement).closest<HTMLElement>("[data-panel]");
+  if (!panel) return;
+  const index = [...work.querySelectorAll("[data-panel]")].indexOf(panel);
+  lenis.scrollTo(work.getBoundingClientRect().top + window.scrollY + index * window.innerHeight);
+});
 
 // Anchor links glide to the section. The sticky bar's height comes from the page's
 // scroll-padding-top, which Lenis already honours. Snapping waits until the glide ends.

@@ -305,14 +305,20 @@ figure.only-light {
   gap: var(--gap);
 }
 .panel {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  min-height: clamp(420px, 62svh, 640px);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-card);
   background: var(--surface);
   overflow: hidden;
   position: relative;
+}
+.panel-in {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: clamp(420px, 62svh, 640px);
+  height: 100%;
+}
+.hud {
+  display: none;
 }
 .panel-art {
   position: relative;
@@ -400,7 +406,7 @@ figure.only-light {
   margin-top: 0.25rem;
 }
 @media (max-width: 760px) {
-  .panel {
+  .panel-in {
     grid-template-columns: 1fr;
     grid-template-rows: 220px auto;
   }
@@ -796,6 +802,149 @@ figure.only-light {
     @keyframes lit {
       to {
         opacity: 1;
+      }
+    }
+
+    /* Work: the stage pins and each project wipes in over the last. Every
+       project owns one screen of scroll; the snap in main.ts rests on each. */
+    @media (min-width: 761px) {
+      .work {
+        padding: 0;
+        height: calc(var(--n) * 100svh);
+        view-timeline: --work block;
+      }
+      .work-pin {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(0.75rem, 2svh, 1.5rem);
+        padding-top: calc(var(--nav-h) + 1rem);
+        padding-bottom: 1.5rem;
+        overflow: clip;
+      }
+      .work-top {
+        margin-bottom: 0;
+      }
+      .work-view {
+        flex: 1;
+        min-height: 0;
+        padding-bottom: 0;
+      }
+      .work-track {
+        position: relative;
+        display: block;
+        height: 100%;
+      }
+      .panel {
+        position: absolute;
+        inset: 0;
+        z-index: calc(var(--i) + 1);
+      }
+      .panel-in {
+        min-height: 0;
+      }
+      .panel:not(:first-child) {
+        animation-name: wipe;
+        animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+        animation-fill-mode: both;
+        animation-duration: 1ms;
+      }
+      .work .panel:not(:first-child) {
+        animation-timeline: --work;
+        animation-range: cover calc(100svh + (var(--i) - 1) * 100svh) cover calc(100svh + var(--i) * 100svh);
+      }
+      @keyframes wipe {
+        from {
+          clip-path: inset(100% 0 0 0 round var(--r-card));
+        }
+        to {
+          clip-path: inset(0 0 0 0 round var(--r-card));
+        }
+      }
+      .panel:not(:last-child) .panel-in {
+        animation-name: recede;
+        animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+        animation-fill-mode: both;
+        animation-duration: 1ms;
+      }
+      .work .panel:not(:last-child) .panel-in {
+        animation-timeline: --work;
+        animation-range: cover calc(100svh + var(--i) * 100svh) cover calc(100svh + (var(--i) + 1) * 100svh);
+      }
+      @keyframes recede {
+        to {
+          scale: 0.94;
+          opacity: 0.3;
+        }
+      }
+      .panel:not(:first-child) .panel-art > :is(.panel-shot, .art-mark) {
+        animation-name: settle;
+        animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+        animation-fill-mode: both;
+        animation-duration: 1ms;
+      }
+      .work .panel:not(:first-child) .panel-art > :is(.panel-shot, .art-mark) {
+        animation-timeline: --work;
+        animation-range: cover calc(100svh + (var(--i) - 1) * 100svh) cover calc(100svh + var(--i) * 100svh);
+      }
+      @keyframes settle {
+        from {
+          scale: 1.18;
+        }
+      }
+      .hud {
+        display: grid;
+        gap: 0.6rem;
+        justify-items: end;
+        min-width: min(40vw, 360px);
+      }
+      .hud-names {
+        display: grid;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .hud-names span {
+        grid-area: 1 / 1;
+        justify-self: end;
+        opacity: 0;
+        animation-name: show;
+        animation-timing-function: linear;
+        animation-duration: 1ms;
+      }
+      .work .hud-names span {
+        animation-timeline: --work;
+        animation-range: cover calc(100svh + (var(--i) - 0.5) * 100svh) cover calc(100svh + (var(--i) + 0.5) * 100svh);
+      }
+      @keyframes show {
+        from,
+        to {
+          opacity: 1;
+        }
+      }
+      .hud-bar {
+        width: 100%;
+        height: 3px;
+        background: var(--line-strong);
+        border-radius: var(--r-pill);
+        overflow: hidden;
+      }
+      .hud-bar span {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+        transform-origin: left;
+        transform: scaleX(0);
+        animation-name: grow;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: 1ms;
+      }
+      .work .hud-bar span {
+        animation-timeline: --work;
+        animation-range: cover 100svh cover calc(var(--n) * 100svh);
       }
     }
   }
