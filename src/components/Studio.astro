@@ -1,0 +1,87 @@
+---
+import Icon from "./Icon.astro";
+import { systems, shelf } from "../data/site";
+---
+
+<section class="section studio" id="studio" aria-labelledby="studio-title">
+  <div class="wrap">
+    <div class="studio-head" data-reveal>
+      <h2 class="h2" id="studio-title">Around the games</h2>
+      <p class="lede">
+        Most of a studio is not the game. These are the systems, tools and habits I built so a remote team
+        can ship one.
+      </p>
+    </div>
+
+    <div class="systems">
+      {
+        systems.map((s, i) => (
+          <article class={`system system-${s.size}`} data-tile data-reveal style={`--d:${(i % 3) * 70}ms`}>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            {s.tags && (
+              <ul class="chips" aria-label="Built with">
+                {s.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            )}
+            {s.links && (
+              <div class="system-links">
+                {s.links.map((l) => (
+                  <a class="link-inline" href={l.href} target="_blank" rel="noreferrer">
+                    {l.label}
+                    <Icon name="arrow-up-right" size={14} />
+                  </a>
+                ))}
+              </div>
+            )}
+            {s.private && <span class="system-note mono">Private repository</span>}
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="shelf" data-reveal>
+      <div>
+        <h3>Game jams</h3>
+        <ul>
+          {
+            shelf.jams.map((item) => (
+              <li>
+                {item.href ? (
+                  <a href={item.href} target="_blank" rel="noreferrer">
+                    <span>{item.title}</span>
+                    <span class="mono">{item.meta}</span>
+                    <Icon name="arrow-up-right" size={16} />
+                  </a>
+                ) : (
+                  <div>
+                    <span>{item.title}</span>
+                    <span class="mono">{item.meta}</span>
+                  </div>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h3>More on GitHub</h3>
+        <ul>
+          {
+            shelf.builds.map((item) => (
+              <li>
+                <a href={item.href} target="_blank" rel="noreferrer">
+                  <span>{item.title}</span>
+                  <span class="mono">{item.meta}</span>
+                  <Icon name="arrow-up-right" size={16} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

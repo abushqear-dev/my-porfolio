@@ -2,25 +2,25 @@
 import { skills } from "../data/site";
 ---
 
-<section class="section" id="skills" aria-labelledby="skills-title">
+<section class="section skills" id="skills" aria-labelledby="skills-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
       <h2 class="h2" id="skills-title">Skills</h2>
     </div>
 
-    <div class="skill-grid">
+    <ul class="skill-rows">
       {
-        skills.map((group, index) => (
-          <div class="skill" data-reveal style={`--d:${(index % 2) * 80}ms`}>
+        skills.map((group) => (
+          <li class="skill-row" data-reveal>
             <h3>{group.group}</h3>
-            <ul>
+            <p>
               {group.items.map((item) => (
-                <li>{item}</li>
+                <span>{item}</span>
               ))}
-            </ul>
-          </div>
+            </p>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </section>
