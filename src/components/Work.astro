@@ -10,19 +10,13 @@ const coversOf = (p: Project): Shot[] =>
   p.shots?.[0]?.theme ? p.shots.slice(0, 2) : p.shots ? [p.shots[0]] : [];
 ---
 
-<section class="work" id="work" aria-labelledby="work-title" style={`--n:${track.length}`} data-work>
-  <div class="work-pin">
+<section class="work" id="work" aria-labelledby="work-title">
+  <div>
     <div class="wrap work-top">
       <h2 class="h2" id="work-title">Selected work</h2>
-      <div class="hud" aria-hidden="true">
-        <div class="hud-names">
-          {track.map((p, i) => <span style={`--i:${i}`}>{p.title}</span>)}
-        </div>
-        <div class="hud-bar"><span></span></div>
-      </div>
     </div>
 
-    <div class="work-view" tabindex="-1">
+    <div class="wrap work-view">
       <ul class="work-track">
         {
           track.map((p) => {

@@ -1,5 +1,8 @@
-// All interaction for the page. No scroll listeners: IntersectionObserver for
-// reveals and the sticky nav, pointer events for tilt and spotlight.
+// All interaction for the page. Lenis smooths the scroll and snaps to sections;
+// IntersectionObserver drives reveals and the sticky nav, pointer events the tilt.
+import Lenis from "lenis";
+import Snap from "lenis/snap";
+import "lenis/dist/lenis.css";
 
 const root = document.documentElement;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -118,19 +121,41 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   counters.forEach((el) => countIo.observe(el));
 }
 
-/* Keyboard focus inside the pinned work track ------------------------------ */
-// The track is moved by scroll, so a focused panel that is off-screen needs the
-// page scrolled to where that panel sits.
-const work = document.querySelector<HTMLElement>("[data-work]");
-if (work && CSS.supports("animation-timeline: view()")) {
-  work.addEventListener("focusin", (event) => {
-    if (!matchMedia("(min-width: 761px)").matches || reduceMotion) return;
-    const panel = (event.target as HTMLElement).closest<HTMLElement>("[data-panel]");
-    if (!panel) return;
-    const panels = [...work.querySelectorAll("[data-panel]")];
-    const index = panels.indexOf(panel);
-    const shift = work.offsetHeight - window.innerHeight;
-    const top = work.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + (shift * index) / Math.max(1, panels.length - 1) });
+/* Smooth scroll that settles on sections --------------------------------------- */
+// Lenis keeps the native scrollbar and honours reduced motion by itself. Touch
+// devices keep their own momentum, so snapping is for mouse and trackpad only.
+const lenis = new Lenis({ autoRaf: true, lerp: 0.09, wheelMultiplier: 0.9 });
+
+let snap: Snap | undefined;
+if (finePointer && !reduceMotion) {
+  snap = new Snap(lenis, { type: "proximity", distanceThreshold: "22%", debounce: 450 });
+  snap.addElements([...document.querySelectorAll<HTMLElement>(".panel")], { align: ["center"] });
+  snap.addElements([...document.querySelectorAll<HTMLElement>(".hero, #about, #studio, #skills, #contact")], {
+    align: ["start"],
   });
 }
+
+// Anchor links glide to the section. The sticky bar's height comes from the page's
+// scroll-padding-top, which Lenis already honours. Snapping waits until the glide ends.
+document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const id = link.getAttribute("href")?.slice(1);
+    const el = id && id !== "top" ? document.getElementById(id) : null;
+    if (id !== "top" && !el) return;
+    event.preventDefault();
+    const gap = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const top = el ? Math.max(0, el.getBoundingClientRect().top + window.scrollY - gap) : 0;
+    snap?.stop();
+    lenis.scrollTo(top, { onComplete: () => snap?.start() });
+    if (id && id !== "top") history.replaceState(null, "", `#${id}`);
+  });
+});
+
+// A dialog scrolls on its own; the page behind it stands still.
+document.querySelectorAll<HTMLDialogElement>("dialog.sheet").forEach((dialog) => {
+  dialog.setAttribute("data-lenis-prevent", "");
+  new MutationObserver(() => (dialog.open ? lenis.stop() : lenis.start())).observe(dialog, {
+    attributes: true,
+    attributeFilter: ["open"],
+  });
+});
