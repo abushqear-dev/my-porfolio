@@ -54,6 +54,54 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
   revealables.forEach((el) => io.observe(el));
 }
 
+/* Band: drag or swipe it, it coasts and loops ------------------------------ */
+const band = document.querySelector<HTMLElement>("[data-band]");
+const bandDrag = band?.querySelector<HTMLElement>(".band-drag");
+if (band && bandDrag) {
+  let x = 0;
+  let velocity = 0;
+  let last = 0;
+  let down = false;
+  let raf = 0;
+  const half = () => bandDrag.scrollWidth / 2;
+  const apply = () => {
+    const w = half();
+    if (w > 0) x = ((x % w) - w) % w;
+    bandDrag.style.setProperty("--drag", `${x}px`);
+  };
+  const coast = () => {
+    if (down) return;
+    x += velocity;
+    velocity *= 0.95;
+    apply();
+    if (Math.abs(velocity) > 0.15) raf = requestAnimationFrame(coast);
+  };
+  band.addEventListener("pointerdown", (e) => {
+    down = true;
+    last = e.clientX;
+    velocity = 0;
+    cancelAnimationFrame(raf);
+    band.setPointerCapture(e.pointerId);
+    band.classList.add("is-dragging");
+  });
+  band.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - last;
+    last = e.clientX;
+    x += dx;
+    velocity = dx;
+    apply();
+  });
+  const release = () => {
+    if (!down) return;
+    down = false;
+    band.classList.remove("is-dragging");
+    raf = requestAnimationFrame(coast);
+  };
+  band.addEventListener("pointerup", release);
+  band.addEventListener("pointercancel", release);
+}
+
 /* Portrait tilt (fine pointers only) --------------------------------------- */
 if (finePointer && !reduceMotion) {
   document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((el) => {

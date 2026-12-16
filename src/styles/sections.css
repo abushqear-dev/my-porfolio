@@ -195,9 +195,24 @@ figure.only-light {
   padding-block: clamp(0.75rem, 2vw, 1.5rem);
   background: var(--bg-2);
 }
+.band {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.band.is-dragging {
+  cursor: grabbing;
+}
 .band-track {
   display: flex;
   width: max-content;
+}
+.band-drag {
+  display: flex;
+  width: max-content;
+  translate: var(--drag, 0px) 0;
+  will-change: translate;
 }
 .band-run {
   display: flex;
