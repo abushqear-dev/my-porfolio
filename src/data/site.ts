@@ -199,7 +199,7 @@ export const track: Project[] = [nowBuilding, hexyber, ...featured, brackeys];
 export const stats = [
   { value: 4, label: "years building software" },
   { value: 15, label: "public repositories" },
-  { value: 3, label: "open source Claude Code plugins" },
+  { value: 2, label: "open source Claude Code plugins" },
   { value: 2, label: "game engines in production" },
 ];
 
@@ -242,11 +242,10 @@ export const systems: System[] = [
     id: "plugins",
     size: "lg",
     title: "Claude Code plugins",
-    text: "Three plugins that take a product from a hunch to a tested prototype: Qanas hunts for unmet needs and writes a vision, ProductFlow turns a brief into approved documents, and Itqan builds from them test-first.",
+    text: "Two plugins that take a product from a hunch to a tested build: Qanas hunts for unmet needs and writes a vision, and Itqan turns it into approved specs, then builds from them test-first.",
     tags: ["JavaScript", "Claude Code"],
     links: [
       { href: "https://github.com/abushqear-dev/qanas", label: "Qanas" },
-      { href: "https://github.com/abushqear-dev/productflow", label: "ProductFlow" },
       { href: "https://github.com/abushqear-dev/itqan", label: "Itqan" },
     ],
   },
