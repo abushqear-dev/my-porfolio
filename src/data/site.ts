@@ -19,7 +19,7 @@ export const person = {
   role: "Software Engineer",
   location: "Amman, Jordan",
   email: "m.abushqear.dev@gmail.com",
-  phone: "+962 7 9874 8773",
+  phone: "+962 79 874 8773",
   linkedin: "https://www.linkedin.com/in/abushqear-dev/",
   github: "https://github.com/abushqear-dev",
   resume: "https://resume.ai.shqear.online/m.abushqear.dev/mohammed-abu-shqear",
